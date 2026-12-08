@@ -15,7 +15,15 @@ SENTENCE = (
 )
 
 
+MAX_CHARS = 280
+
+
 def main() -> None:
+    if not 1 <= len(SENTENCE) <= MAX_CHARS:
+        raise ValueError(
+            f"sentence is {len(SENTENCE)} characters, "
+            f"outside the 1-{MAX_CHARS} character gate"
+        )
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
